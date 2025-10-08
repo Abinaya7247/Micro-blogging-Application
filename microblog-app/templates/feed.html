@@ -1,0 +1,21 @@
+<h2>Your Feed</h2>
+<form method="POST" action="/post">
+  <textarea name="content" placeholder="What's on your mind?" required></textarea>
+  <button type="submit">Post</button>
+</form>
+
+<h3>Posts</h3>
+<ul>
+  {% for post in posts %}
+    <li><strong>{{ post.user_id }}</strong>: {{ post.content }} ({{ post.timestamp }})</li>
+  {% endfor %}
+</ul>
+
+<h3>Follow Users</h3>
+<ul>
+  {% for user in users %}
+    {% if user.id != current_user %}
+      <li>{{ user.username }} - <a href="/follow/{{ user.id }}">Follow</a></li>
+    {% endif %}
+  {% endfor %}
+</ul>
